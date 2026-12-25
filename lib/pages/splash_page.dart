@@ -8,7 +8,6 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-
   @override
   void initState() {
     super.initState();
@@ -26,38 +25,51 @@ class _SplashPageState extends State<SplashPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF2B6FE8),
-
-      body: Container(
-        width: double.infinity,
+      backgroundColor: const Color(0xFFF7F3E9),
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.shopping_bag_outlined,
-              size: 100,
-              color: Colors.white,
+            Container(
+              height: 130,
+              width: 130,
+              decoration: BoxDecoration(
+                color: const Color(0xFF264D3B),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: const Icon(
+                Icons.shopping_bag_outlined,
+                size: 75,
+                color: Colors.white,
+              ),
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 25),
 
             const Text(
               "Craftall",
               style: TextStyle(
-                fontSize: 40,
+                fontSize: 42,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: Color(0xFF264D3B),
               ),
             ),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
 
             const Text(
               "Authentic Nepali Handicrafts",
               style: TextStyle(
-                fontSize: 16,
-                color: Colors.white,
+                fontSize: 14,
+                color: Color(0xFF795548),
               ),
+            ),
+
+            const SizedBox(height: 40),
+
+            const CircularProgressIndicator(
+              color: Color(0xFF264D3B),
+              strokeWidth: 3,
             ),
           ],
         ),
