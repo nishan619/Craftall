@@ -9,7 +9,6 @@ class SignupPage extends StatefulWidget {
 }
 
 class _SignupPageState extends State<SignupPage> {
-
   final formKey = GlobalKey<FormState>();
 
   final AuthViewModel authViewModel = AuthViewModel();
@@ -31,42 +30,62 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF7F3E9),
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Container(
-            width: double.infinity,
+          child: Padding(
             padding: const EdgeInsets.all(25),
-
             child: Form(
               key: formKey,
-
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 80),
+                  const SizedBox(height: 30),
+
+                  Container(
+                    height: 75,
+                    width: 75,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF264D3B),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      Icons.shopping_bag_outlined,
+                      size: 40,
+                      color: Colors.white,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
 
                   const Text(
-                    "Craftall",
+                    "Create Account",
                     style: TextStyle(
-                      fontSize: 32,
+                      fontSize: 30,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B6FE8),
+                      color: Color(0xFF264D3B),
                     ),
                   ),
 
                   const Text(
-                    "Create your account",
+                    "Join the Craftall community",
                     style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey,
+                      fontSize: 14,
+                      color: Color(0xFF795548),
                     ),
                   ),
 
-                  const SizedBox(height: 35),
+                  const SizedBox(height: 30),
 
                   TextFormField(
-                    decoration: const InputDecoration(
-                      hintText: "Full name",
+                    decoration: InputDecoration(
+                      labelText: "Full Name",
+                      prefixIcon: const Icon(Icons.person_outline),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                     ),
                     validator: authViewModel.validateName,
                   ),
@@ -75,8 +94,14 @@ class _SignupPageState extends State<SignupPage> {
 
                   TextFormField(
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      hintText: "Email",
+                    decoration: InputDecoration(
+                      labelText: "Email",
+                      prefixIcon: const Icon(Icons.email_outlined),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                     ),
                     validator: authViewModel.validateEmail,
                   ),
@@ -86,8 +111,14 @@ class _SignupPageState extends State<SignupPage> {
                   TextFormField(
                     controller: passwordController,
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      hintText: "Password",
+                    decoration: InputDecoration(
+                      labelText: "Password",
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                     ),
                     validator: authViewModel.validatePassword,
                   ),
@@ -96,10 +127,15 @@ class _SignupPageState extends State<SignupPage> {
 
                   TextFormField(
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      hintText: "Confirm password",
+                    decoration: InputDecoration(
+                      labelText: "Confirm Password",
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                     ),
-
                     validator: (value) {
                       return authViewModel.validateConfirmPassword(
                         value,
@@ -110,19 +146,41 @@ class _SignupPageState extends State<SignupPage> {
 
                   const SizedBox(height: 25),
 
-                  ElevatedButton(
-                    onPressed: signup,
-                    child: const Text("Register"),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF264D3B),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                      ),
+                      onPressed: signup,
+                      child: const Text(
+                        "Register",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ),
 
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    child: const Text(
-                      "Already have an account? Login",
-                      style: TextStyle(
-                        color: Color(0xFF2B6FE8),
+                  const SizedBox(height: 15),
+
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                      },
+                      child: const Text(
+                        "Already have an account? Login",
+                        style: TextStyle(
+                          color: Color(0xFF264D3B),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),
