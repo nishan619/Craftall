@@ -21,20 +21,14 @@ class HomePage extends StatelessWidget {
 
         const Text(
           "Discover authentic handmade Nepali products.",
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.grey,
-          ),
+          style: TextStyle(fontSize: 14, color: Colors.grey),
         ),
 
         const SizedBox(height: 25),
 
         const Text(
           "Featured Products",
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
 
         const SizedBox(height: 15),
@@ -43,44 +37,45 @@ class HomePage extends StatelessWidget {
           "Wooden Carved Bowl",
           "Woodcraft",
           "Rs. 1,200",
+          "assets/images/wooden_bowl.png",
         ),
 
         productCard(
           "Handmade Clay Vase",
           "Pottery",
           "Rs. 850",
+          "assets/images/clay_vase.png",
         ),
 
         productCard(
           "Traditional Dhaka Bag",
           "Textiles",
           "Rs. 1,500",
+          "assets/images/dhaka_bag.png",
         ),
 
         productCard(
           "Wooden Buddha Statue",
           "Woodcraft",
           "Rs. 2,500",
+          "assets/images/buddha_statue.png",
         ),
       ],
     );
   }
 
-  Widget productCard(
-    String name,
-    String category,
-    String price,
-  ) {
+  Widget productCard(String name, String category, String price, String image) {
     return Card(
       color: Colors.white,
       child: ListTile(
-        leading: const Icon(
-          Icons.shopping_bag_outlined,
-          size: 35,
-          color: Color(0xFF264D3B),
-        ),
+        contentPadding: const EdgeInsets.all(12),
+
+        leading: Image.asset(image, height: 60, width: 60, fit: BoxFit.cover),
+
         title: Text(name),
+
         subtitle: Text(category),
+
         trailing: Text(
           price,
           style: const TextStyle(
