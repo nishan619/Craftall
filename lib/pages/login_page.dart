@@ -9,7 +9,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-
   final formKey = GlobalKey<FormState>();
 
   final AuthViewModel authViewModel = AuthViewModel();
@@ -27,34 +26,48 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF7F3E9),
       body: SafeArea(
         child: SingleChildScrollView(
-          child: Container(
-            width: double.infinity,
+          child: Padding(
             padding: const EdgeInsets.all(25),
-
             child: Form(
               key: formKey,
-
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 100),
+                  const SizedBox(height: 60),
+
+                  Container(
+                    height: 75,
+                    width: 75,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF264D3B),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      Icons.shopping_bag_outlined,
+                      size: 40,
+                      color: Colors.white,
+                    ),
+                  ),
+
+                  const SizedBox(height: 25),
 
                   const Text(
-                    "Craftall",
+                    "Welcome Back",
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B6FE8),
+                      color: Color(0xFF264D3B),
                     ),
                   ),
 
                   const Text(
-                    "Login to your account",
+                    "Login to your Craftall account",
                     style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey,
+                      fontSize: 14,
+                      color: Color(0xFF795548),
                     ),
                   ),
 
@@ -62,52 +75,86 @@ class _LoginPageState extends State<LoginPage> {
 
                   TextFormField(
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(
-                      hintText: "Email",
+                    decoration: InputDecoration(
+                      labelText: "Email",
+                      prefixIcon: const Icon(Icons.email_outlined),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                     ),
                     validator: authViewModel.validateEmail,
                   ),
 
-                  const SizedBox(height: 15),
+                  const SizedBox(height: 20),
 
                   TextFormField(
                     obscureText: true,
-                    decoration: const InputDecoration(
-                      hintText: "Password",
+                    decoration: InputDecoration(
+                      labelText: "Password",
+                      prefixIcon: const Icon(Icons.lock_outline),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
                     ),
                     validator: authViewModel.validatePassword,
                   ),
 
-                  const SizedBox(height: 25),
+                  const SizedBox(height: 30),
 
-                  ElevatedButton(
-                    onPressed: login,
-                    child: const Text("Login"),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF264D3B),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                      ),
+                      onPressed: login,
+                      child: const Text(
+                        "Login",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ),
 
-                  TextButton(
-                    onPressed: () async {
-                      final registered = await Navigator.pushNamed(
-                        context,
-                        '/signup',
-                      );
+                  const SizedBox(height: 15),
 
-                      if (!mounted) return;
-
-                      if (registered == true) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              "Demo signup complete. No account created.",
-                            ),
-                          ),
+                  Center(
+                    child: TextButton(
+                      onPressed: () async {
+                        final registered = await Navigator.pushNamed(
+                          context,
+                          '/signup',
                         );
-                      }
-                    },
-                    child: const Text(
-                      "New to Craftall? Register",
-                      style: TextStyle(
-                        color: Color(0xFF2B6FE8),
+
+                        if (!context.mounted) return;
+
+                        if (registered == true) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                "Demo signup complete. No account created.",
+                              ),
+                            ),
+                          );
+                        }
+                      },
+                      child: const Text(
+                        "New to Craftall? Register",
+                        style: TextStyle(
+                          color: Color(0xFF264D3B),
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ),

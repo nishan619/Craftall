@@ -8,7 +8,6 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-
   PageController pageController = PageController();
 
   int currentPage = 0;
@@ -35,45 +34,51 @@ class _OnboardingPageState extends State<OnboardingPage> {
     String title,
     String description,
   ) {
-    return Container(
-      padding: const EdgeInsets.all(25),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            height: 180,
-            width: 180,
-            color: const Color(0xFFEEF4FF),
-            alignment: Alignment.center,
-            child: Icon(
-              icon,
-              size: 100,
-              color: const Color(0xFF2B6FE8),
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 200,
+              width: 200,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE0E9DD),
+                borderRadius: BorderRadius.circular(40),
+              ),
+              child: Icon(
+                icon,
+                size: 100,
+                color: const Color(0xFF264D3B),
+              ),
             ),
-          ),
 
-          const SizedBox(height: 35),
+            const SizedBox(height: 35),
 
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 26,
-              fontWeight: FontWeight.bold,
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF264D3B),
+              ),
             ),
-          ),
 
-          const SizedBox(height: 15),
+            const SizedBox(height: 15),
 
-          Text(
-            description,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Colors.grey,
+            Text(
+              description,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 15,
+                color: Color(0xFF795548),
+                height: 1.6,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -81,8 +86,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF7F3E9),
       body: SafeArea(
-        child: Container(
+        child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
@@ -96,7 +102,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         '/login',
                       );
                     },
-                    child: const Text("Skip"),
+                    child: const Text(
+                      "Skip",
+                      style: TextStyle(
+                        color: Color(0xFF264D3B),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -104,13 +116,11 @@ class _OnboardingPageState extends State<OnboardingPage> {
               Expanded(
                 child: PageView(
                   controller: pageController,
-
                   onPageChanged: (index) {
                     setState(() {
                       currentPage = index;
                     });
                   },
-
                   children: [
                     onboardingContent(
                       Icons.shopping_bag_outlined,
@@ -137,27 +147,40 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(3, (index) {
                   return Container(
-                    height: 10,
-                    width: 10,
-                    margin: const EdgeInsets.all(5),
+                    height: 8,
+                    width: currentPage == index ? 25 : 8,
+                    margin: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
+                      borderRadius: BorderRadius.circular(10),
                       color: currentPage == index
-                          ? const Color(0xFF2B6FE8)
-                          : Colors.grey.shade300,
+                          ? const Color(0xFF264D3B)
+                          : const Color(0xFFD1D5C9),
                     ),
                   );
                 }),
               ),
 
-              const SizedBox(height: 25),
+              const SizedBox(height: 30),
 
-              ElevatedButton(
-                onPressed: nextPage,
-                child: Text(
-                  currentPage == 2
-                      ? "Get Started"
-                      : "Next",
+              SizedBox(
+                width: double.infinity,
+                height: 55,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF264D3B),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                  ),
+                  onPressed: nextPage,
+                  child: Text(
+                    currentPage == 2 ? "Get Started" : "Next",
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
 

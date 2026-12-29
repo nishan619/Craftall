@@ -15,6 +15,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData(
+        fontFamily: 'Poppins',
         useMaterial3: true,
         scaffoldBackgroundColor: Colors.white,
         primaryColor: const Color(0xFF2B6FE8),
