@@ -2,6 +2,50 @@
 
 A new Flutter project.
 
+## About Craftall
+
+Craftall is a mobile application designed to showcase authentic
+Nepali handicrafts and promote local artisans.
+
+## Sprint 1 Features
+
+- Splash screen
+- Three onboarding screens
+- Login page with form validation
+- Signup page with form validation
+- Dashboard page
+
+## Sprint 2 Features
+
+- Redesigned Splash, Onboarding, Login and Signup pages
+- Custom Poppins font
+- Forest green and cream colour theme
+- Dashboard with bottom navigation
+- Home page with dummy product data and images
+- Explore page with handicraft categories
+- Cart page
+- Profile page with logout navigation
+
+## Technologies Used
+
+- Flutter
+- Dart
+- Material UI
+- Git and GitHub
+
+## Current Development Status
+
+The application uses local dummy data for demonstration purposes.
+Backend authentication, database integration and shopping cart
+functionality are not implemented in this sprint.
+
+## Running the Application
+
+```bash
+flutter pub get
+flutter run
+```
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
