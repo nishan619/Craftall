@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../viewmodels/auth_viewmodel.dart';
 
 class SignupPage extends StatefulWidget {
@@ -14,6 +15,8 @@ class _SignupPageState extends State<SignupPage> {
   final AuthViewModel authViewModel = AuthViewModel();
 
   final passwordController = TextEditingController();
+
+  String? selectedGender;
 
   void signup() {
     if (formKey.currentState!.validate()) {
@@ -69,17 +72,15 @@ class _SignupPageState extends State<SignupPage> {
 
                   const Text(
                     "Join the Craftall community",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Color(0xFF795548),
-                    ),
+                    style: TextStyle(fontSize: 14, color: Color(0xFF795548)),
                   ),
 
                   const SizedBox(height: 30),
 
+                  // First Name
                   TextFormField(
                     decoration: InputDecoration(
-                      labelText: "Full Name",
+                      labelText: "First Name",
                       prefixIcon: const Icon(Icons.person_outline),
                       filled: true,
                       fillColor: Colors.white,
@@ -87,11 +88,72 @@ class _SignupPageState extends State<SignupPage> {
                         borderRadius: BorderRadius.circular(15),
                       ),
                     ),
-                    validator: authViewModel.validateName,
+                    validator: authViewModel.validateFirstName,
                   ),
 
                   const SizedBox(height: 15),
 
+                  // Last Name
+                  TextFormField(
+                    decoration: InputDecoration(
+                      labelText: "Last Name",
+                      prefixIcon: const Icon(Icons.person_outline),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                    ),
+                    validator: authViewModel.validateLastName,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // Phone Number
+                  TextFormField(
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      labelText: "Phone Number",
+                      prefixIcon: const Icon(Icons.phone_outlined),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                    ),
+                    validator: authViewModel.validatePhoneNumber,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // Gender
+                  DropdownButtonFormField<String>(
+                    initialValue: selectedGender,
+                    decoration: InputDecoration(
+                      labelText: "Gender",
+                      prefixIcon: const Icon(Icons.person_outline),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                    ),
+                    items: const [
+                      DropdownMenuItem(value: "Male", child: Text("Male")),
+                      DropdownMenuItem(value: "Female", child: Text("Female")),
+                      DropdownMenuItem(value: "Other", child: Text("Other")),
+                    ],
+                    onChanged: (value) {
+                      setState(() {
+                        selectedGender = value;
+                      });
+                    },
+                    validator: authViewModel.validateGender,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // Email
                   TextFormField(
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
@@ -108,6 +170,7 @@ class _SignupPageState extends State<SignupPage> {
 
                   const SizedBox(height: 15),
 
+                  // Password
                   TextFormField(
                     controller: passwordController,
                     obscureText: true,
@@ -125,6 +188,7 @@ class _SignupPageState extends State<SignupPage> {
 
                   const SizedBox(height: 15),
 
+                  // Confirm Password
                   TextFormField(
                     obscureText: true,
                     decoration: InputDecoration(
