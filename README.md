@@ -22,9 +22,8 @@ Nepali handicrafts and promote local artisans.
 - Forest green and cream colour theme
 - Dashboard with bottom navigation
 - Home page with dummy product data and images
-- Explore page with handicraft categories
-- Cart page
-- Profile page with logout navigation
+- Explore, Cart and Profile pages with placeholder text
+- Signup form with all seven required fields and validation
 
 ## Technologies Used
 
